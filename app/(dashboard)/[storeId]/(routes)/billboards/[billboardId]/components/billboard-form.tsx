@@ -15,7 +15,7 @@ import toast from "react-hot-toast"
 import axios from "axios"
 import { useParams, useRouter } from "next/navigation"
 import AlertModal from "@/components/modals/alert-modal"
-import ApiAlert from "@/components/ui/api-alert"
+
 import useOrigin from "@/hooks/use-origin"
 import ImageUpload from "@/components/ui/image-upload"
 
@@ -35,7 +35,7 @@ export default function BillboardForm({ initialData }: BillboardFormProps) {
     const params = useParams();
     const router = useRouter()
 
-    const origin = useOrigin()
+    
 
     const title = initialData ? "Edit Billboard" : "Create Billboard";
     const description = initialData ? 'Edit Billboard' : "Add a new Billboard";
@@ -75,9 +75,9 @@ export default function BillboardForm({ initialData }: BillboardFormProps) {
     const onDelete = async () => {
         try {
             setLoading(true);
-            await axios.delete(`/api/${params.storeId}/billboard/${params.billboardId}`)
+            await axios.delete(`/api/${params.storeId}/billboards/${params.billboardId}`)
             router.refresh();
-            router.push('/')
+            router.push(`/${params.storeId}/billboards`)
             toast.success('Billboard deleted')
         } catch (error) {
             toast.error("Make sure you have removed all the categories using this billboard first.")
@@ -138,7 +138,7 @@ export default function BillboardForm({ initialData }: BillboardFormProps) {
                     {actions}
                 </Button>
             </form>
-            <Separator />
+            
 
 
         </>

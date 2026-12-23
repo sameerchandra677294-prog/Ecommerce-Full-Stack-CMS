@@ -11,7 +11,7 @@ export default  async function Navbar(){
     const {userId} = await auth();
 
     if(!userId){
-        redirect("/signin")
+        redirect("/sign-in")
     }
 
     const store = await prismadb.store.findMany({

@@ -8,7 +8,7 @@ export default async function DashboardLayout({ children, params }: { children: 
     const {storeId} = await params;
 
     if (!userId) {
-        redirect('/signin');
+        redirect('/sign-in');
     }
 
     const store = await prismadb.store.findFirst({
