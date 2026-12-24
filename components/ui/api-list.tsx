@@ -27,7 +27,7 @@ export default function Apilist({entityIdName,entityName}: ApiListProps){
               <ApiAlert 
                 title="GET"
                 variant="public"
-                description={`${baseUrl}/${entityName}/{${entityIdName}`}
+                description={`${baseUrl}/${entityName}/{${entityIdName}}`}
             
             />
 
@@ -41,14 +41,14 @@ export default function Apilist({entityIdName,entityName}: ApiListProps){
             <ApiAlert 
                 title="PATCH"
                 variant="admin"
-                description={`${baseUrl}/${entityName}/{${entityIdName}`}
+                description={`${baseUrl}/${entityName}/{${entityIdName}}`}
             
             />
 
             <ApiAlert 
                 title="DELETE"
-                variant="public"
-                description={`${baseUrl}/${entityName}/{${entityIdName}`}
+                variant="admin"
+                description={`${baseUrl}/${entityName}/{${entityIdName}}`}
             
             />
             
